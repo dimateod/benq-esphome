@@ -1,0 +1,26 @@
+- binary_sensor:
+  - name: BenQ forgotten timer
+    unique_id: benq_forgotten_timer
+    state: '{{ is_state(''binary_sensor.benq_w1800_power'', ''on'') and is_state(''binary_sensor.benq_w1800_serial_link'', ''on'') and is_state(''sensor.benq_w1800_source'',
+      ''HDMI 3'') and is_state(''media_player.your_streamer'', ''off'') }}'
+    delay_on:
+      minutes: 15
+  - name: Alert - Forgotten projector
+    unique_id: alert_forgotten_projector
+    device_class: problem
+    state: '{{ is_state(''binary_sensor.benq_forgotten_timer'',''on'') and is_state(''binary_sensor.benq_w1800_power'', ''on'') and is_state(''binary_sensor.benq_w1800_serial_link'',
+      ''on'') and is_state(''sensor.benq_w1800_source'', ''HDMI 3'') and is_state(''media_player.your_streamer'', ''off'') }}'
+    availability: '{{ states(''binary_sensor.benq_w1800_power'') not in [''unknown'',''unavailable''] and states(''binary_sensor.benq_w1800_serial_link'')
+      not in [''unknown'',''unavailable''] and states(''sensor.benq_w1800_source'') not in [''unknown'',''unavailable''] and states(''media_player.your_streamer'')
+      not in [''unknown'',''unavailable''] }}'
+    attributes:
+      source_automation: automation.forgotten_projector
+      message: Projector on HDMI 3 with Google TV off for 15 minutes
+  - name: Recent alert - Forgotten projector
+    unique_id: recent_alert_forgotten_projector
+    availability: '{{ states(''automation.forgotten_projector'') in [''on'',''off''] }}'
+    state: '{% set t = state_attr(''automation.forgotten_projector'',''last_triggered'') %}{{ t is not none and 0 <= as_timestamp(now()) - as_timestamp(t)
+      < 86400 }}'
+    attributes:
+      source_automation: automation.forgotten_projector
+      triggered_at: '{{ state_attr(''automation.forgotten_projector'',''last_triggered'') }}'

@@ -1,0 +1,94 @@
+alias: Forgotten Projector
+description: Ask once after 15 continuous minutes on HDMI 3 with Google TV off. Only a fresh explicit confirmation can shut down the projector.
+mode: single
+triggers:
+- trigger: state
+  entity_id: binary_sensor.alert_forgotten_projector
+  to: 'on'
+conditions:
+- condition: template
+  value_template: '{{ is_state(''binary_sensor.benq_w1800_power'', ''on'') and is_state(''binary_sensor.benq_w1800_serial_link'', ''on'') and
+    is_state(''sensor.benq_w1800_source'', ''HDMI 3'') and is_state(''media_player.your_streamer'', ''off'') }}'
+actions:
+- condition: template
+  value_template: '{{ trigger is defined and trigger.platform == ''state'' and trigger.to_state.state == ''on'' and is_state(''binary_sensor.benq_w1800_power'',
+    ''on'') and is_state(''binary_sensor.benq_w1800_serial_link'', ''on'') and is_state(''sensor.benq_w1800_source'', ''HDMI 3'') and is_state(''media_player.your_streamer'',
+    ''off'') }}'
+- variables:
+    shutdown: '{{ ''BENQ_OFF_'' ~ context.id }}'
+    keep: '{{ ''BENQ_KEEP_'' ~ context.id }}'
+    expires: '{{ as_timestamp(now()) + 300 }}'
+- action: notify.mobile_app_your_phone
+  data:
+    message: The projector is still on HDMI 3. Google TV has been off for 15 minutes. Shut down the projector?
+    data:
+      tag: benq_forgotten_projector
+      timeout: 300
+      actions:
+      - action: '{{ shutdown }}'
+        title: Shut down
+      - action: '{{ keep }}'
+        title: Keep on
+- wait_for_trigger:
+  - trigger: event
+    event_type: mobile_app_notification_action
+    event_data:
+      action: '{{ shutdown }}'
+    id: shutdown
+  - trigger: event
+    event_type: mobile_app_notification_action
+    event_data:
+      action: '{{ keep }}'
+    id: keep
+  - trigger: template
+    value_template: '{{ not (is_state(''binary_sensor.benq_w1800_power'', ''on'') and is_state(''binary_sensor.benq_w1800_serial_link'', ''on'')
+      and is_state(''sensor.benq_w1800_source'', ''HDMI 3'') and is_state(''media_player.your_streamer'', ''off'')) }}'
+    id: cancel
+  - trigger: state
+    entity_id: binary_sensor.alert_forgotten_projector
+    from: 'on'
+    id: reset
+  timeout: 00:05:00
+  continue_on_timeout: true
+- variables:
+    approved: '{{ wait.trigger is not none and wait.trigger.id == ''shutdown'' }}'
+- action: notify.mobile_app_your_phone
+  data:
+    message: clear_notification
+    data:
+      tag: benq_forgotten_projector
+  continue_on_error: true
+- condition: template
+  value_template: '{{ approved and as_timestamp(now()) < expires | float and is_state(''binary_sensor.alert_forgotten_projector'',''on'') and
+    states.binary_sensor.alert_forgotten_projector.last_changed == trigger.to_state.last_changed }}'
+- condition: template
+  value_template: '{{ is_state(''binary_sensor.benq_w1800_power'', ''on'') and is_state(''binary_sensor.benq_w1800_serial_link'', ''on'') and
+    is_state(''sensor.benq_w1800_source'', ''HDMI 3'') and is_state(''media_player.your_streamer'', ''off'') }}'
+- if:
+  - condition: template
+    value_template: '{{ states(''sensor.benq_w1800_command_status'') in [''Idle'',''Confirmed'',''Already in requested state'',''Remote key sent'',''Not
+      confirmed'',''No readback'',''Setting not confirmed'',''Expired without sending'',''Invalid option''] or states(''sensor.benq_w1800_command_status'').startswith(''Blocked:'')
+      }}'
+  then:
+  - action: button.press
+    target:
+      entity_id: button.benq_w1800_shut_down
+    continue_on_error: true
+  - wait_template: '{{ is_state(''binary_sensor.benq_w1800_power'',''off'') and is_state(''binary_sensor.benq_w1800_serial_link'',''on'') }}'
+    timeout: 00:03:00
+    continue_on_timeout: true
+  - if:
+    - condition: template
+      value_template: '{{ not wait.completed }}'
+    then:
+    - action: notify.mobile_app_your_phone
+      data:
+        message: Home Assistant could not confirm projector standby after cooling. Check the projector. No retry was sent.
+        data:
+          tag: benq_forgotten_projector
+  else:
+  - action: notify.mobile_app_your_phone
+    data:
+      message: Projector controls were busy or unavailable. Home Assistant skipped shutdown.
+      data:
+        tag: benq_forgotten_projector
