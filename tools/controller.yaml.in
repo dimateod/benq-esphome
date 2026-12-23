@@ -1,0 +1,65 @@
+packages:
+  base: !include benq-w1800.yaml
+esphome:
+  build_path: build/expanded
+  includes:
+    - expanded.h
+    - benq_features.h
+    - keys.h
+uart:
+  id: projector
+  tx_pin: GPIO4
+  rx_pin: GPIO3
+  baud_rate: 9600
+  data_bits: 8
+  parity: NONE
+  stop_bits: 1
+binary_sensor:
+  - platform: template
+    name: Power
+    id: power_state
+    device_class: power
+  - platform: template
+    name: Serial link
+    id: link_state
+    device_class: connectivity
+    entity_category: diagnostic
+text_sensor:
+  - platform: template
+    name: Source
+    id: source_state
+  - platform: template
+    name: Command status
+    id: command_status
+    entity_category: diagnostic
+button:
+  - platform: template
+    name: Power on
+    icon: mdi:power
+    on_press:
+      - lambda: controller.request(BenqControl::On, millis(), *id(command_status));
+  - platform: template
+    name: Shut down
+    icon: mdi:power-standby
+    on_press:
+      - lambda: controller.request(BenqControl::Off, millis(), *id(command_status));
+select:
+  - platform: template
+    name: Input
+    id: input_choice
+    options: ["Unconfirmed", "HDMI 1", "HDMI 2", "HDMI 3"]
+    initial_option: "Unconfirmed"
+    optimistic: false
+    restore_value: false
+    set_action:
+      - lambda: |-
+          if (x == "HDMI 1") controller.request(BenqControl::HDMI1, millis(), *id(command_status));
+          if (x == "HDMI 2") controller.request(BenqControl::HDMI2, millis(), *id(command_status));
+          if (x == "HDMI 3") controller.request(BenqControl::HDMI3, millis(), *id(command_status));
+interval:
+  - interval: 50ms
+    startup_delay: 8s
+    then:
+      - lambda: |-
+          controller.tick(millis(), *id(projector), *id(power_state), *id(source_state),
+                          *id(link_state), *id(input_choice), *id(command_status));

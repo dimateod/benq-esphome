@@ -1,0 +1,35 @@
+packages:
+  base: !include benq-w1800.yaml
+esphome:
+  build_path: build/monitor
+  includes:
+    - monitor.h
+uart:
+  id: projector
+  tx_pin: GPIO4
+  rx_pin: GPIO3
+  baud_rate: 9600
+  data_bits: 8
+  parity: NONE
+  stop_bits: 1
+binary_sensor:
+  - platform: template
+    name: Power
+    id: power_state
+    device_class: power
+  - platform: template
+    name: Serial link
+    id: link_state
+    device_class: connectivity
+    entity_category: diagnostic
+text_sensor:
+  - platform: template
+    name: Source
+    id: source_state
+interval:
+  - interval: 50ms
+    startup_delay: 8s
+    then:
+      - lambda: |-
+          static BenqMonitor monitor;
+          monitor.tick(millis(), *id(projector), *id(power_state), *id(source_state), *id(link_state));

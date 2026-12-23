@@ -1,0 +1,14 @@
+.venv/
+.esphome/
+__pycache__/
+*.py[cod]
+*.bin
+*.elf
+*.log
+*.key
+*.pem
+.env
+.env.*
+secrets.yaml
+secrets.yml
+build/
