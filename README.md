@@ -1,5 +1,7 @@
 # benq-esphome
 
+![Home Assistant exchanges commands and status over Wi-Fi with an ESP32-C3 running ESPHome, connected by UART to a MAX3232 and by RS-232 to the BenQ W1800i.](docs/overview.svg)
+
 Control a BenQ projector from Home Assistant over local Wi-Fi. An ESP32-C3 talks to the projector through an RS-232 converter and reports what the projector actually says, including changes made with the physical remote.
 
 **Tested on a W1800i running system firmware 1.02.** The project targets the W1800 family. Other models may use different serial commands, connector assignments or ranges. This is an independent project with no BenQ affiliation.
