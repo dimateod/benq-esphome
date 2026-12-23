@@ -13,6 +13,7 @@ Start with the [installation instructions](README.md) to create the Python 3.12 
 Run the following before submitting changes.
 
 ```bash
+python tools/check_project.py
 tools/test.sh
 tools/build.sh
 ```
