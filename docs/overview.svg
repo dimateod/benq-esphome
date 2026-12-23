@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 292" role="img" aria-labelledby="overview-title overview-desc" id="overview-root">
+<title id="overview-title">Local projector control</title>
+<desc id="overview-desc">Home Assistant exchanges commands and status over Wi-Fi with an ESP32-C3, which connects via UART to a MAX3232 and via RS-232 to the BenQ projector.</desc>
+<defs>
+      <style>#overview-root text { font-family:system-ui,sans-serif;fill:#2d3142;text-anchor:middle;font-size:21px;font-weight:650 }
+      #overview-root .sub { font-size:16px;fill:#4f5d75;font-weight:400 }
+      #overview-root .link { font-family:monospace;font-size:15px;letter-spacing:1px;fill:#4f5d75 }
+      #overview-root .line { fill:none;stroke:#2d3142;stroke-width:3;stroke-linejoin:round;stroke-linecap:round }</style>
+<style>
+text{font-family:system-ui,sans-serif;fill:#2d3142;text-anchor:middle;font-size:21px;font-weight:650}
+.sub{font-size:16px;fill:#4f5d75;font-weight:400}
+.link{font-family:monospace;font-size:15px;letter-spacing:1px;fill:#4f5d75}
+.line{fill:none;stroke:#2d3142;stroke-width:3;stroke-linejoin:round;stroke-linecap:round}
+</style>
+<marker id="overview-arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto-start-reverse"><path d="M0 0L7 3.5L0 7Z" fill="#4f5d75"/></marker>
+<g id="overview-pads" fill="#f5f5f5">
+<circle r="3"/><circle cy="13" r="3"/><circle cy="26" r="3"/><circle cy="39" r="3"/><circle cy="52" r="3"/><circle cy="65" r="3"/><circle cy="78" r="3"/><circle cy="91" r="3"/>
+</g>
+</defs>
+<rect width="960" height="292" fill="#f5f5f5"/>
+<g stroke="#4f5d75" stroke-width="2" marker-start="url(#overview-arrow)" marker-end="url(#overview-arrow)">
+<line x1="191" y1="117" x2="300" y2="117"/>
+<line x1="426" y1="117" x2="538" y2="117"/>
+<line x1="662" y1="117" x2="757" y2="117"/>
+</g>
+<text class="link" x="245" y="101">WI-FI</text>
+<text class="link" x="482" y="101">UART</text>
+<text class="link" x="710" y="101">RS-232</text>
+<g class="line">
+<path d="M60 106L118 54L176 106V163Q176 171 168 171H68Q60 171 60 163Z" fill="#ececec"/>
+<path d="M118 171V100M118 143L89 121M118 132L147 110" stroke="#bf4520" stroke-width="5"/>
+<g stroke="#bf4520" fill="#f5f5f5"><circle cx="118" cy="99" r="7"/><circle cx="89" cy="121" r="7"/><circle cx="147" cy="110" r="7"/></g>
+</g>
+<rect x="320" y="52" width="86" height="126" rx="8" fill="#bf4520"/>
+<use href="#overview-pads" x="328" y="70"/><use href="#overview-pads" x="398" y="70"/>
+<g class="line" stroke-width="2">
+<rect x="346" y="42" width="34" height="29" rx="5" fill="#ececec"/>
+<path d="M353 51H373"/>
+<rect x="341" y="82" width="15" height="10" rx="2" fill="#f5f5f5"/>
+<rect x="370" y="82" width="15" height="10" rx="2" fill="#f5f5f5"/>
+<rect x="346" y="109" width="34" height="34" rx="3" transform="rotate(45 363 126)" fill="#2d3142"/>
+<path d="M349 165H377" stroke="#f5f5f5" stroke-width="6"/>
+</g>
+<g class="line">
+<rect x="553" y="86" width="94" height="80" rx="5" fill="#ececec"/>
+<path d="M548 51H652L643 90H557Z" fill="#f5f5f5"/>
+<path d="M566 64H635M574 76H628" stroke-dasharray="1 16" stroke-width="6"/>
+<path d="M570 109H630M570 119H630M570 129H630M570 139H630" stroke-width="4"/>
+<rect x="580" y="103" width="40" height="42" rx="3" fill="#2d3142"/>
+<path d="M576 162V178M592 162V178M608 162V178M624 162V178" stroke="#bf4520" stroke-width="5"/>
+</g>
+<g class="line">
+<path d="M775 100L794 72Q796 69 801 69H893Q898 69 900 72L918 100" fill="#ececec"/>
+<rect x="775" y="98" width="143" height="60" rx="10" fill="#f5f5f5"/>
+<path d="M791 159V165H808V159M886 159V165H903V159M789 116H830M789 125H830M789 134H830M789 143H830"/>
+<circle cx="878" cy="128" r="24" fill="#2d3142"/>
+<circle cx="878" cy="128" r="15" stroke="#f5f5f5"/>
+<path d="M871 125Q872 120 878 120" stroke="#f5f5f5"/>
+<path d="M804 84H815" stroke="#bf4520"/>
+</g>
+<text x="118" y="220">Home Assistant</text><text x="118" y="247" class="sub">Local control</text>
+<text x="363" y="220">ESP32-C3</text><text x="363" y="247" class="sub">ESPHome</text>
+<text x="600" y="220">MAX3232</text><text x="600" y="247" class="sub">Level converter</text>
+<text x="846" y="220">BenQ W1800i</text><text x="846" y="247" class="sub">Projector</text>
+</svg>
